@@ -99,8 +99,8 @@ jobs:
         with:
           push: true
           tags: |
-            dbal7/fais601_m14:latest
-            dbal7/fais601_m14:${{ github.sha }}
+            dbal7/fais601_final_project:latest
+            dbal7/fais601_final_project:${{ github.sha }}
           platforms: linux/amd64,linux/arm64
-          cache-from: type=registry,ref=dbal7/fais601_m14:cache
+          cache-from: type=registry,ref=dbal7/fais601_final_project:cache
           cache-to: type=inline,mode=max
