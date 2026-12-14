@@ -1,3 +1,7 @@
+# Dockerhub Repository
+
+https://hub.docker.com/repository/docker/dbal7/fais601_final_project
+
 # Project Setup
 
 ## Directory Setup
@@ -1183,3 +1187,139 @@ git push
 # Push to docker
 docker push dbal7/fais601_final_project:latest
 ```
+
+# Fixes after Manual Testing
+
+## Fix Typo in view_calculation.html
+
+**Change "opreator" to "operator" in hypotenuse switch case**
+
+## Update visual representation of Hypotenuse Operation in view_calculation.html
+
+**Insert on line 201:**
+
+```js
+if (type === 'hypotenuse') {
+    visualDiv.innerHTML = `
+        <div class="text-center">
+            <h3 class="text-lg font-semibold text-gray-700 mb-4">
+                Hypotenuse Operation
+            </h3>
+            <div class="bg-white rounded-lg p-4 shadow-sm">
+                <div class="text-xl font-medium text-gray-800">
+                    √(${inputs[0]}² + ${inputs[1]}²)
+                </div>
+                <div class="w-full border-t border-gray-300 my-2"></div>
+                <div class="text-2xl font-bold text-blue-700">
+                    ${result}
+                </div>
+            </div>
+        </div>
+    `;
+    return;
+}
+```
+
+## Final Push
+
+```bash
+git add .
+
+git commit -m 'updated hypotenuse visualization and application documentation'
+
+git push
+```
+
+# Instructions
+
+## Application Setup
+
+1. Clone repo
+
+```bash
+git clone git@github.com:dbalicky/FAIS601_final_project.git
+```
+
+2. Open in IDE and set python version to 3.11.15 in terminal
+
+```bash
+pyenv local 3.11.15
+```
+
+3. Create and activate a virtual environment
+
+```bash
+python -m venv venv
+
+source venv/bin/activate
+```
+
+4. Install the required Python dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+5. Install Playwright browsers and dependencies
+
+```bash
+playwright install --with-deps chromium
+```
+
+6. Build the Docker image and start the containers
+
+```bash
+docker compose up --build -d
+```
+
+7. Verify that the Docker containers are running
+
+```bash
+docker compose ps
+```
+
+Check that the postgres(db) and project(web) images are healthy.
+
+8. Access the application
+
+Navigate to the following links in a web browser:
+
+-- Application: http://localhost:8000
+-- FastAPI Swagger documentation: http://localhost:8000/docs
+-- pgAdmin database: http://localhost:5050
+
+## Application Testing
+
+**Pytests**
+
+- All tests
+```bash
+pytest
+```
+
+- E2E Tests
+```bash
+pytest tests/e2e/ -v --no-cov
+```
+
+- Integration Tests
+```bash
+pytest tests/integration/ -v --no-cov
+```
+
+- Unit Tests
+```bash
+pytest tests/unit/ -v --no-cov
+```
+
+- Hypotenuse Playwright Tests
+```bash
+pytest tests/e2e/test_calculation_ui.py -v --no-cov
+```
+
+If the application encounters missing database tables after
+running pytest, restart the web container:
+
+```bash
+docker compose restart web
+​```
